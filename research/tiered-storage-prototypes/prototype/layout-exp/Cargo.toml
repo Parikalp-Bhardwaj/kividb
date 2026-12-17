@@ -1,0 +1,24 @@
+[package]
+name = "layout-exp"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+publish = false
+description = "Compact map-entry layouts for the tiered-storage prototype (milestone 3.5 follow-up)"
+
+[dependencies]
+
+[[bin]]
+name = "layout-bench"
+path = "src/bin/layout-bench.rs"
+
+# Same as tierpoc's hotbench profile: one codegen unit and fat LTO, so
+# inlining does not differ between the layouts being compared.
+[profile.layoutbench]
+inherits = "release"
+codegen-units = 1
+lto = "fat"
+debug = "line-tables-only"
+
+[profile.test]
+opt-level = 2

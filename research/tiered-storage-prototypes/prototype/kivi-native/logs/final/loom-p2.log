@@ -1,0 +1,16 @@
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/loom.rs (target/loom/release/deps/loom-ef84ef321f997eee)
+
+running 9 tests
+test demote_vs_set_never_loses_the_write ... ok
+test demote_vs_expire_keeps_value_and_ttl ... ok
+test incr_vs_del_and_demote ... ok
+test incr_vs_set_applies_once ... ok
+test pinned_incr_vs_expire_and_persist_entry_identity_breaks_the_bound - should panic ... ok
+test cold_get_vs_del_set_demote ... ok
+test pinned_incr_vs_expire_and_persist_value_identity ... ok
+test rename_onto_a_pinned_rmw_key_is_refused_or_ordered ... ok
+test incr_vs_promote_and_redemote_applies_once ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

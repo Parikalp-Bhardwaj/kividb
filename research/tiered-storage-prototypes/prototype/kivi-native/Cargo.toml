@@ -1,0 +1,42 @@
+[package]
+name = "kivi-native"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-only"
+description = "KiviDB-native entry layout with a COLD form and a flag-gated tier room (milestone 3.6)"
+
+[features]
+default = ["tier"]
+# Off: native-ram, the KiviDB-equivalent baseline. The tier room and the COLD
+# branch fold away on the hot path.
+tier = []
+# Deliberate bugs, each killed by at least one test (scripts/mutants.sh).
+mut_capture_no_hold = []
+mut_d4_no_identity = []
+mut_record_no_gen = []
+mut_copy_no_ref = []
+mut_cold_writer_ignores_pin = []
+mut_revalidate_ignores_extent = []
+
+[dependencies]
+hashbrown = { version = "0.17", default-features = false }
+ahash = { version = "0.8", default-features = false }
+
+[target.'cfg(not(loom))'.dependencies]
+parking_lot = "0.12"
+
+[target.'cfg(loom)'.dependencies]
+loom = "=0.7.2"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(loom)"] }
+
+[profile.test]
+opt-level = 2
+
+[profile.nativebench]
+inherits = "release"
+codegen-units = 1
+lto = "fat"
+debug = "line-tables-only"

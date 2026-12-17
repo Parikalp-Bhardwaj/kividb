@@ -1,0 +1,39 @@
+KiviDB tiered storage research: prototypes and benchmark scripts
+
+Copyright (c) 2026 Parikalp Bhardwaj, for the original work in this
+directory. This does not cover the KiviDB code or other third-party material
+listed below, which keep their own copyright.
+
+This directory is a subset of the KiviDB tiered storage research, prepared on
+2026-12-17 so the KiviDB team can run the prototypes and benchmarks.
+
+Licenses
+--------
+
+Code: the Rust sources, Cargo.toml and Cargo.lock files, and the shell,
+Python and Perl scripts are licensed under the GNU Affero General Public
+License, version 3 only (AGPL-3.0-only). The full text is in LICENSE.
+
+Documentation: README.md, and the README.md and DESIGN-NOTES.md files of the
+prototype crates, are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0). The full text is in LICENSE-CC-BY-4.0.
+
+Recorded results: the logs/ directories of the prototype crates and
+prototype/quiet-session/session.log are licensed under CC BY 4.0 to the
+extent the author holds rights in them. They contain output of third-party
+programs (Cargo and rustc); that output is not relicensed.
+
+Third-party material
+--------------------
+
+- prototype/kivi-native contains code adapted from KiviDB
+  (https://github.com/kividbio/kividb, commit
+  cb78c223d15930045b8bdd81ff21ec3fe271bd74), Copyright (c) 2026 KIVIDB
+  PRIVATE LIMITED, licensed under AGPL-3.0-only. The author of this
+  directory does not own that code. prototype/kivi-native/NOTICE lists the
+  adapted files, their changes and dates, and KiviDB's own notice.
+- Rust dependencies are fetched by Cargo under their own licenses, listed in
+  the Cargo.lock files. None is included here.
+
+This research is independent work. It is not part of KiviDB, and nothing in
+KiviDB builds or uses it.

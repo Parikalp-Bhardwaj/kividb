@@ -1,0 +1,82 @@
+[package]
+name = "tierpoc-iso"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+publish = false
+description = "Copy of tierpoc-m36 with parked cold reads, for the hot/cold isolation experiment"
+
+[lib]
+name = "tierpoc"
+
+[dependencies]
+
+[target.'cfg(loom)'.dependencies]
+loom = "=0.7.2"
+
+# Deliberate bugs. Each must make at least one test fail (see scripts/mutants.sh).
+[features]
+mut_skip_version_check = []
+mut_early_unpin = []
+mut_free_on_del = []
+mut_demoter_ignores_pin = []
+mut_lock_order = []
+mut_reply_leak = []
+mut_precheck_no_ref = []
+mut_version_reset = []
+mut_publish_before_write = []
+mut_skip_checksum = []
+mut_release_permit_early = []
+mut_reuse_buffer_early = []
+mut_charge_after_effect = []
+# Milestone 3.5: bugs in the cold-aware handlers (architectures B and C).
+mut_capture_no_ref = []
+mut_rmw_no_version_check = []
+mut_mget_unlocked = []
+mut_rmw_double_apply = []
+mut_c_skip_pin = []
+# Memory ownership, disk admission and timeouts.
+mut_retire_without_transfer = []
+mut_install_keeps_charge = []
+mut_cancel_releases_charge = []
+mut_reserve_before_admission = []
+mut_release_permit_on_timeout = []
+mut_deadline_per_round = []
+mut_reuse_abandoned_range = []
+# Milestone 3.6: mixed architectures, strict memory, failed operations.
+mut_mixed_a_no_pin = []
+mut_mixed_store_arch = []
+mut_admit_ignores_limit = []
+mut_strict_retain_counts_twice = []
+mut_strict_install_releases = []
+mut_failed_rmw_applies = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(loom)"] }
+
+[profile.test]
+opt-level = 2
+
+[[bench]]
+name = "hotpath"
+harness = false
+
+[[bin]]
+name = "tierpoc-diskbench"
+path = "src/bin/diskbench.rs"
+
+[[bin]]
+name = "tierpoc-hotbench"
+path = "src/bin/hotbench.rs"
+
+[[bin]]
+name = "tierpoc-iso"
+path = "src/bin/iso.rs"
+
+# One codegen unit and fat LTO, so inlining across modules does not differ
+# between the configurations being compared. Line tables for profilers.
+[profile.hotbench]
+inherits = "release"
+codegen-units = 1
+lto = "fat"
+debug = "line-tables-only"

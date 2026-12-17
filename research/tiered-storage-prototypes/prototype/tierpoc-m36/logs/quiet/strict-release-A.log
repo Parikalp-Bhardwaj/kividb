@@ -1,0 +1,11 @@
+    Finished `release` profile [optimized] target(s) in 0.09s
+     Running tests/strict.rs (target/release/deps/strict-f35bd444643833df)
+
+running 2 tests
+test measured_peak_heap_under_slow_consumers_overwrites_cold_reads_and_cancellations ... [strict=true] cap 3.000 MiB (max_memory, everything) | budget max_seen 3.000 | sampled max: budget used 3.001, retained 0.226, tier reads 0.259 | heap peak 3.775 (requested sizes 3.190), heap at end 3.395 (requested 2.864), store total at end 2.913 MiB | map slots 0.268 MiB, metadata estimate 0.453 MiB | OOM 74801 ReplyLimit 17389 cancelled 24467 orphans<= 1
+[strict=false] cap 1.000 MiB (reply_bytes_global, non-resident only) | budget max_seen 1.000 | sampled max: budget used 1.114, retained 1.114, tier reads 0.383 | heap peak 5.128 (requested sizes 4.299), heap at end 3.419 (requested 2.888), store total at end 1.961 MiB | map slots 0.268 MiB, metadata estimate 0.000 MiB | OOM 0 ReplyLimit 1498 cancelled 23854 orphans<= 2
+ok
+test writes_are_admitted_against_one_cap ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.09s
+

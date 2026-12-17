@@ -1,0 +1,6 @@
+target/
+tmp-data/
+.DS_Store
+# KiviDB's root .gitignore ignores *.log and *.txt; the recorded results need them.
+!*.log
+!*.txt

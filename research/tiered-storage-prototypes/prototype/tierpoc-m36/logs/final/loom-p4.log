@@ -1,0 +1,47 @@
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/loom.rs (target/loom/release/deps/loom-a5e89b60f7fa7693)
+
+running 40 tests
+test b_cancel_during_cold_read_leaks_nothing ... ok
+test b_get_linearizes_at_capture_across_del_set_demote ... ok
+test b_get_promotion_never_overwrites_a_newer_value ... ok
+test b_hot_get_needs_no_pin ... ok
+test b_incr_on_hot_key_vs_set_and_demote ... ok
+test b_incr_on_cold_key_across_del_set_demote ... ok
+test b_mset_in_opposite_orders_does_not_deadlock ... ok
+test b_concurrent_incrs_apply_once_each ... ok
+test b_demotion_alone_never_retries_an_rmw ... ok
+test b_mget_snapshot_is_one_moment ... ok
+test b_rmw_captures_grow_with_write_demote_cycles ... ok
+test cancel_while_parked_leaks_nothing ... ok
+test entry_pin_fails_after_its_own_promotion - should panic ... ok
+test c_mget_snapshot_is_one_moment ... ok
+test entry_pin_lets_handler_see_cold - should panic ... ok
+test c_pinned_rmw_captures_at_most_once ... ok
+test c_rmw_captures_are_bounded ... ok
+test key_pin_closes_the_window ... ok
+test key_pin_protects_incr ... ok
+test fallback_keeps_the_pin_across_the_read ... ok
+test key_pin_survives_del_set_during_direct_read ... ok
+test key_pin_survives_del_set_during_promotion ... ok
+test key_pin_protects_incr_from_cold_across_del_set ... ok
+test key_pin_survives_del_set_on_second_miss ... ok
+test mixed_a_get_vs_c_del_set_demote ... ok
+test mixed_a_fallback_vs_c_set_and_demote ... ok
+test mixed_a_get_vs_c_set_and_demote ... ok
+test mixed_a_and_c_incrs_apply_once_each ... ok
+test mixed_a_incr_vs_c_del_set_demote ... ok
+test mixed_c_get_vs_a_del_set_demote ... ok
+test mixed_a_mget_vs_c_mset ... ok
+test mixed_cancel_a_read_vs_c_write ... ok
+test mixed_cancel_c_read_vs_a_write ... ok
+test mset_in_opposite_orders_does_not_deadlock ... ok
+test promotion_floor_avoids_the_fallback ... ok
+test mixed_c_mget_vs_a_mset ... ok
+test rounds_are_bounded_without_floor ... ok
+test mixed_c_rmw_pins_against_a_writer ... ok
+test promotion_without_clean_copy_survives_del_set ... ok
+test mget_sees_one_moment ... ok
+
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 45.16s
+

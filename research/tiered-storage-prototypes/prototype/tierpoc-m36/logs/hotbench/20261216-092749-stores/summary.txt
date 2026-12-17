@@ -1,0 +1,288 @@
+
+## dist uniform read% 90 threads 1 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    15.776   15.131  16.096    6.1%     NaN%       63.4      0.100      83     250
+plainstore-acct    5    13.271   11.606  14.213   19.6%     NaN%       75.3      0.100      83     292
+plainstore-entry    5    12.645    9.843  12.780   23.2%     NaN%       79.1      0.100      84     333
+model-a          5     7.959    6.955   7.998   13.1%     NaN%      125.7      0.100     167     375
+model-b          5    10.264    7.846  10.359   24.5%     NaN%       97.4      0.100      84     333
+store-a          5     6.581    5.277   6.878   24.3%     NaN%      151.8      0.100     167     375
+store-b          5    10.184    8.718  10.324   15.8%     NaN%       98.2      0.100      84     334
+store-c          5    10.103    8.242  10.331   20.7%     NaN%       99.0      0.100      84     334
+store-off        5     6.607    5.708   7.167   22.1%     NaN%      151.4      0.100     167     417
+
+## dist uniform read% 90 threads 1 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    10.627    8.723  10.847   20.0%     NaN%       94.1      0.100     125     375
+plainstore-acct    5     9.086    8.694   9.291    6.6%     NaN%      110.0      0.100     125     417
+plainstore-entry    5     9.237    8.500   9.386    9.6%     NaN%      108.2      0.100     125     417
+model-a          5     6.418    5.914   6.643   11.4%     NaN%      155.8      0.100     209     500
+model-b          5     7.547    6.751   7.842   14.5%     NaN%      132.5      0.100     125     417
+store-a          5     4.725    4.117   4.836   15.2%     NaN%      211.6      0.100     209     542
+store-b          5     7.530    6.391   7.922   20.3%     NaN%      132.8      0.100     125     459
+store-c          5     6.913    6.724   7.675   13.8%     NaN%      144.7      0.100     166     459
+store-off        5     4.849    4.636   5.240   12.5%     NaN%      206.2      0.100     209     542
+
+## dist uniform read% 90 threads 4 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    35.982   35.214  36.158    2.6%     NaN%      111.1      0.100      83     833
+plainstore-acct    5    32.838   32.178  33.761    4.8%     NaN%      121.8      0.100      84     750
+plainstore-entry    5    31.483   29.618  32.013    7.6%     NaN%      127.0      0.100     125     750
+model-a          5    23.474   21.919  24.466   10.8%     NaN%      170.4      0.100     208     666
+model-b          5    27.344   26.973  28.079    4.0%     NaN%      146.3      0.100     125     667
+store-a          5    20.497   19.792  20.956    5.7%     NaN%      195.1      0.100     167     667
+store-b          5    27.760   27.427  28.616    4.3%     NaN%      144.1      0.100     125     708
+store-c          5    27.471   27.039  27.772    2.7%     NaN%      145.4      0.100     125     708
+store-off        5    21.128   20.697  21.781    5.1%     NaN%      189.0      0.100     167     667
+
+## dist uniform read% 90 threads 4 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    29.705   28.931  29.872    3.2%     NaN%      134.4      0.100     125     750
+plainstore-acct    5    27.361   26.502  27.756    4.6%     NaN%      146.2      0.100     125     709
+plainstore-entry    5    26.875   26.219  27.136    3.4%     NaN%      148.8      0.100     166     750
+model-a          5    20.956   20.805  21.089    1.4%     NaN%      190.8      0.100     250     750
+model-b          5    24.109   23.699  24.135    1.8%     NaN%      165.9      0.100     166     708
+store-a          5    17.039   16.785  17.789    5.9%     NaN%      234.7      0.100     208     750
+store-b          5    23.390   23.221  23.547    1.4%     NaN%      170.7      0.100     166     792
+store-c          5    23.184   23.147  24.233    4.7%     NaN%      171.9      0.100     166     792
+store-off        5    17.785   17.191  18.040    4.8%     NaN%      224.7      0.100     208     750
+
+## dist uniform read% 90 threads 8 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    41.159   40.849  41.631    1.9%     NaN%      188.8      0.100     125    1250
+plainstore-acct    5    39.572   39.417  39.634    0.5%     NaN%      197.4      0.100     125    1166
+plainstore-entry    5    38.481   38.308  38.564    0.7%     NaN%      202.5      0.100     167    1125
+model-a          5    31.008   29.708  31.208    4.8%     NaN%      252.4      0.100     250    1000
+model-b          5    35.508   35.387  35.678    0.8%     NaN%      220.5      0.100     167    1000
+store-a          5    27.636   27.189  28.205    3.7%     NaN%      283.2      0.100     250    1042
+store-b          5    36.202   34.359  36.302    5.4%     NaN%      216.2      0.100     167    1042
+store-c          5    35.886   35.368  36.515    3.2%     NaN%      217.7      0.100     167    1042
+store-off        5    28.864   28.554  29.153    2.1%     NaN%      271.1      0.100     209    1000
+
+## dist uniform read% 90 threads 8 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    25.794   25.714  25.954    0.9%     NaN%      302.6      0.100     167    3333
+plainstore-acct    5    26.981   26.673  28.613    7.2%     NaN%      289.8      0.100     167    2583
+plainstore-entry    5    26.401   26.162  26.598    1.7%     NaN%      296.8      0.100     208    2791
+model-a          5    24.869   24.479  24.954    1.9%     NaN%      314.8      0.100     333    1709
+model-b          5    26.566   26.144  26.649    1.9%     NaN%      294.5      0.100     208    2083
+store-a          5    22.390   21.649  22.462    3.6%     NaN%      350.4      0.100     291    1541
+store-b          5    26.702   26.504  26.829    1.2%     NaN%      292.1      0.100     208    2083
+store-c          5    26.674   26.623  27.071    1.7%     NaN%      292.0      0.100     208    2042
+store-off        5    22.737   21.100  22.980    8.3%     NaN%      342.4      0.100     291    1541
+
+## dist uniform read% 100 threads 1 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    20.965   19.720  21.571    8.8%     NaN%       47.7      0.000      42     209
+plainstore-acct    5    17.542   16.696  19.118   13.8%     NaN%       57.0      0.000      42     250
+plainstore-entry    5    16.658   16.077  17.783   10.2%     NaN%       60.0      0.000      83     250
+model-a          5    10.386   10.031  11.793   17.0%     NaN%       96.3      0.000     166     334
+model-b          5    12.566   12.157  13.923   14.1%     NaN%       79.6      0.000      83     292
+store-a          5     7.610    7.342   8.774   18.8%     NaN%      131.4      0.000     125     334
+store-b          5    12.488   12.001  13.461   11.7%     NaN%       80.1      0.000      83     292
+store-c          5    12.358   11.948  14.026   16.8%     NaN%       80.9      0.000      83     292
+store-off        5     7.846    7.717   9.012   16.5%     NaN%      127.5      0.000     125     334
+
+## dist uniform read% 100 threads 1 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    16.689   16.306  17.257    5.7%     NaN%       59.9      0.000      83     250
+plainstore-acct    5    13.909   13.530  14.077    3.9%     NaN%       71.9      0.000      83     250
+plainstore-entry    5    14.773   14.362  15.072    4.8%     NaN%       67.7      0.000      84     292
+model-a          5     9.290    9.227   9.307    0.9%     NaN%      107.6      0.000     167     375
+model-b          5    11.054   10.441  11.706   11.4%     NaN%       90.4      0.000      84     333
+store-a          5     6.440    6.420   6.523    1.6%     NaN%      155.3      0.000     167     375
+store-b          5    11.043   10.838  11.281    4.0%     NaN%       90.6      0.000      84     292
+store-c          5    10.969   10.579  11.364    7.2%     NaN%       91.2      0.000      84     292
+store-off        5     6.500    5.786   6.720   14.4%     NaN%      153.8      0.000     167     375
+
+## dist uniform read% 100 threads 4 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    66.337   65.911  68.334    3.7%     NaN%       60.2      0.000      83     250
+plainstore-acct    5    57.386   56.789  57.938    2.0%     NaN%       69.7      0.000      83     250
+plainstore-entry    5    53.094   51.287  53.399    4.0%     NaN%       75.3      0.000      83     333
+model-a          5    36.247   34.967  36.849    5.2%     NaN%      110.3      0.000     167     375
+model-b          5    43.654   43.139  44.243    2.5%     NaN%       91.6      0.000      84     333
+store-a          5    28.215   27.005  28.372    4.8%     NaN%      141.7      0.000     125     375
+store-b          5    44.487   44.018  44.560    1.2%     NaN%       89.9      0.000      83     333
+store-c          5    44.052   38.928  45.190   14.2%     NaN%       90.7      0.000      84     333
+store-off        5    29.600   29.122  30.179    3.6%     NaN%      135.1      0.000     125     375
+
+## dist uniform read% 100 threads 4 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    55.144   54.707  56.263    2.8%     NaN%       72.5      0.000      84     291
+plainstore-acct    5    46.023   44.926  47.576    5.8%     NaN%       86.7      0.000      84     292
+plainstore-entry    5    50.338   48.805  50.889    4.1%     NaN%       79.4      0.000      84     333
+model-a          5    34.370   33.186  34.983    5.2%     NaN%      116.2      0.000     167     375
+model-b          5    42.398   41.096  42.864    4.2%     NaN%       94.2      0.000      84     333
+store-a          5    25.675   25.512  25.861    1.4%     NaN%      155.7      0.000     167     375
+store-b          5    41.628   40.982  42.105    2.7%     NaN%       96.0      0.000      84     333
+store-c          5    41.497   40.709  42.703    4.8%     NaN%       96.3      0.000      84     333
+store-off        5    26.405   25.722  26.680    3.6%     NaN%      151.3      0.000     167     334
+
+## dist uniform read% 100 threads 8 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    75.120   73.055  75.637    3.4%     NaN%      105.1      0.000      84     667
+plainstore-acct    5    68.209   67.559  69.091    2.2%     NaN%      115.8      0.000      84     625
+plainstore-entry    5    61.441   60.433  62.026    2.6%     NaN%      128.6      0.000     125     708
+model-a          5    43.448   41.991  43.802    4.2%     NaN%      181.8      0.000     208     792
+model-b          5    54.488   51.796  54.781    5.5%     NaN%      145.1      0.000     125     667
+store-a          5    35.444   34.907  35.879    2.7%     NaN%      222.8      0.000     208     792
+store-b          5    56.951   55.943  57.126    2.1%     NaN%      138.7      0.000     125     625
+store-c          5    56.388   55.540  57.131    2.8%     NaN%      140.0      0.000     125     625
+store-off        5    38.310   34.962  39.044   10.7%     NaN%      206.1      0.000     167     792
+
+## dist uniform read% 100 threads 8 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    67.282   66.870  67.909    1.5%     NaN%      117.4      0.000     125     750
+plainstore-acct    5    58.906   58.542  60.130    2.7%     NaN%      133.7      0.000     125     750
+plainstore-entry    5    59.875   52.407  60.741   13.9%     NaN%      131.2      0.000     125     750
+model-a          5    42.300   41.063  42.690    3.8%     NaN%      186.8      0.000     209     875
+model-b          5    53.051   52.192  53.157    1.8%     NaN%      148.9      0.000     125     709
+store-a          5    33.466   32.900  33.541    1.9%     NaN%      236.0      0.000     208     917
+store-b          5    53.993   52.997  55.293    4.3%     NaN%      145.9      0.000     125     708
+store-c          5    53.723   52.796  54.535    3.2%     NaN%      146.9      0.000     125     708
+store-off        5    35.020   34.409  35.269    2.5%     NaN%      225.0      0.000     208     916
+
+## dist zipf0.99 read% 90 threads 1 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    26.785   26.633  26.967    1.2%     NaN%       37.3      0.100      42     208
+plainstore-acct    5    23.133   22.824  23.263    1.9%     NaN%       43.2      0.100      42     208
+plainstore-entry    5    23.488   23.349  23.584    1.0%     NaN%       42.6      0.100      42     250
+model-a          5    15.398   13.735  15.435   11.0%     NaN%       64.9      0.100      83     292
+model-b          5    18.686   18.542  18.945    2.2%     NaN%       53.5      0.100      42     250
+store-a          5    12.952   12.064  12.982    7.1%     NaN%       77.2      0.100      83     292
+store-b          5    18.477   18.388  18.579    1.0%     NaN%       54.1      0.100      42     250
+store-c          5    18.614   18.469  18.723    1.4%     NaN%       53.7      0.100      42     250
+store-off        5    13.475   13.293  13.566    2.0%     NaN%       74.2      0.100      83     292
+
+## dist zipf0.99 read% 90 threads 1 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    20.314   19.681  20.483    3.9%     NaN%       49.2      0.100      42     209
+plainstore-acct    5    18.093   17.752  18.187    2.4%     NaN%       55.3      0.100      42     250
+plainstore-entry    5    18.143   17.498  18.540    5.7%     NaN%       55.1      0.100      42     291
+model-a          5    13.587   13.429  13.683    1.9%     NaN%       73.6      0.100      83     292
+model-b          5    15.731   13.364  15.856   15.8%     NaN%       63.6      0.100      42     291
+store-a          5    10.952   10.849  11.019    1.5%     NaN%       91.3      0.100      83     333
+store-b          5    15.375   13.549  15.470   12.5%     NaN%       65.0      0.100      42     291
+store-c          5    15.144   14.101  15.384    8.5%     NaN%       66.0      0.100      42     292
+store-off        5    11.354   11.045  11.412    3.2%     NaN%       88.1      0.100      83     333
+
+## dist zipf0.99 read% 90 threads 4 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    39.560   39.106  39.740    1.6%     NaN%      101.0      0.100      83     958
+plainstore-acct    5    38.155   38.033  38.280    0.6%     NaN%      104.7      0.100      83     875
+plainstore-entry    5    38.704   38.590  38.819    0.6%     NaN%      103.3      0.100      83     917
+model-a          5    32.531   32.194  32.618    1.3%     NaN%      122.9      0.100     125     750
+model-b          5    36.381   36.202  36.628    1.2%     NaN%      109.9      0.100      83     834
+store-a          5    28.992   28.963  29.051    0.3%     NaN%      137.9      0.100     125     708
+store-b          5    36.793   36.664  36.818    0.4%     NaN%      108.6      0.100      83     875
+store-c          5    36.829   34.473  36.872    6.5%     NaN%      108.6      0.100      83     875
+store-off        5    30.478   30.433  30.529    0.3%     NaN%      131.2      0.100     125     709
+
+## dist zipf0.99 read% 90 threads 4 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    38.247   37.937  38.392    1.2%     NaN%      104.5      0.100      83     875
+plainstore-acct    5    36.691   36.631  36.829    0.5%     NaN%      108.8      0.100      83     833
+plainstore-entry    5    37.222   36.994  37.461    1.3%     NaN%      107.2      0.100      83     834
+model-a          5    30.608   30.532  30.679    0.5%     NaN%      130.6      0.100     125     750
+model-b          5    34.966   34.739  35.023    0.8%     NaN%      114.3      0.100      83     792
+store-a          5    26.929   26.678  27.006    1.2%     NaN%      148.5      0.100     125     709
+store-b          5    34.508   34.344  34.561    0.6%     NaN%      115.8      0.100      83     833
+store-c          5    34.497   34.393  34.606    0.6%     NaN%      115.9      0.100      83     833
+store-off        5    28.314   27.978  28.486    1.8%     NaN%      141.0      0.100     125     750
+
+## dist zipf0.99 read% 90 threads 8 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    40.206   38.152  40.596    6.1%     NaN%      173.8      0.100      84    1459
+plainstore-acct    5    41.175   40.748  41.721    2.4%     NaN%      174.9      0.100     125    1291
+plainstore-entry    5    39.393   38.780  39.631    2.2%     NaN%      177.5      0.100     125    1417
+model-a          5    32.504   31.294  32.821    4.7%     NaN%      227.6      0.100     167    1583
+model-b          5    39.364   37.726  40.757    7.7%     NaN%      186.8      0.100     125    1250
+store-a          5    32.469   31.984  32.629    2.0%     NaN%      239.0      0.100     167    1292
+store-b          5    42.724   42.466  42.955    1.1%     NaN%      172.5      0.100     125    1166
+store-c          5    42.642   40.229  42.986    6.5%     NaN%      172.5      0.100     125    1125
+store-off        5    33.593   32.120  33.737    4.8%     NaN%      226.6      0.100     166    1334
+
+## dist zipf0.99 read% 90 threads 8 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    24.055   23.941  24.089    0.6%     NaN%      330.9      0.100      83    4334
+plainstore-acct    5    24.959   24.840  24.967    0.5%     NaN%      318.0      0.100      84    3916
+plainstore-entry    5    24.351   24.304  24.397    0.4%     NaN%      326.4      0.100      84    4125
+model-a          5    26.200   26.174  26.231    0.2%     NaN%      300.1      0.100     167    2708
+model-b          5    25.206   25.096  25.258    0.6%     NaN%      315.8      0.100      84    3708
+store-a          5    26.271   26.213  26.324    0.4%     NaN%      301.0      0.100     167    2208
+store-b          5    25.350   25.315  25.407    0.4%     NaN%      314.0      0.100      84    3708
+store-c          5    25.325   25.312  25.337    0.1%     NaN%      314.3      0.100      84    3750
+store-off        5    26.488   26.354  26.537    0.7%     NaN%      298.4      0.100     166    2500
+
+## dist zipf0.99 read% 100 threads 1 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    23.983   21.833  24.595   11.5%     NaN%       41.7      0.000      42     292
+plainstore-acct    5    20.022   19.736  20.413    3.4%     NaN%       49.9      0.000      42     334
+plainstore-entry    5    19.614   18.443  19.968    7.8%     NaN%       51.0      0.000      42     375
+model-a          5    13.145   13.018  13.876    6.5%     NaN%       76.1      0.000      83     417
+model-b          5    16.721   15.958  17.056    6.6%     NaN%       59.8      0.000      42     375
+store-a          5    10.515   10.400  11.025    5.9%     NaN%       95.1      0.000      83     459
+store-b          5    15.708   15.583  15.872    1.8%     NaN%       63.7      0.000      42     375
+store-c          5    15.571   15.251  15.947    4.5%     NaN%       64.2      0.000      42     375
+store-off        5    10.929   10.846  11.306    4.2%     NaN%       91.5      0.000      83     458
+
+## dist zipf0.99 read% 100 threads 1 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    20.777   20.484  23.697   15.5%     NaN%       48.1      0.000      42     333
+plainstore-acct    5    17.879   17.165  22.136   27.8%     NaN%       55.9      0.000      42     334
+plainstore-entry    5    17.996   17.458  19.807   13.0%     NaN%       55.4      0.000      42     375
+model-a          5    12.591   12.162  13.589   11.3%     NaN%       79.4      0.000      83     417
+model-b          5    15.602   14.898  18.790   24.9%     NaN%       64.1      0.000      42     375
+store-a          5    10.126    9.705  11.787   20.6%     NaN%       98.8      0.000      83     458
+store-b          5    14.881   14.620  18.436   25.6%     NaN%       67.2      0.000      42     375
+store-c          5    14.721   14.138  17.206   20.8%     NaN%       67.9      0.000      42     375
+store-off        5    10.479    8.130  11.463   31.8%     NaN%       95.4      0.000      83     458
+
+## dist zipf0.99 read% 100 threads 4 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    67.648   63.322  67.748    6.5%     NaN%       59.1      0.000      83     333
+plainstore-acct    5    62.491   61.770  62.782    1.6%     NaN%       64.0      0.000      83     292
+plainstore-entry    5    64.371   64.267  64.774    0.8%     NaN%       62.1      0.000      83     333
+model-a          5    44.435   43.396  44.578    2.7%     NaN%       90.0      0.000     125     375
+model-b          5    57.840   57.262  58.294    1.8%     NaN%       69.1      0.000      83     292
+store-a          5    36.324   36.218  36.501    0.8%     NaN%      110.1      0.000     125     334
+store-b          5    58.571   58.328  58.957    1.1%     NaN%       68.3      0.000      83     292
+store-c          5    58.575   56.892  58.798    3.3%     NaN%       68.3      0.000      83     292
+store-off        5    39.590   39.178  39.815    1.6%     NaN%      101.0      0.000     125     334
+
+## dist zipf0.99 read% 100 threads 4 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    64.971   64.000  65.923    3.0%     NaN%       61.5      0.000      83     292
+plainstore-acct    5    59.340   56.361  59.647    5.5%     NaN%       67.3      0.000      83     292
+plainstore-entry    5    62.659   59.522  63.083    5.7%     NaN%       63.8      0.000      83     292
+model-a          5    43.379   41.958  43.808    4.3%     NaN%       92.2      0.000     125     375
+model-b          5    56.192   54.067  56.427    4.2%     NaN%       71.1      0.000      83     292
+store-a          5    34.922   33.883  35.432    4.4%     NaN%      114.5      0.000     125     334
+store-b          5    56.084   55.086  57.110    3.6%     NaN%       71.3      0.000      83     292
+store-c          5    56.378   55.491  56.580    1.9%     NaN%       70.9      0.000      83     292
+store-off        5    38.523   37.755  38.691    2.4%     NaN%      103.8      0.000     125     333
+
+## dist zipf0.99 read% 100 threads 8 value 128 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    47.492   46.436  47.712    2.7%     NaN%      167.9      0.000     125    1500
+plainstore-acct    5    50.438   48.023  50.987    5.9%     NaN%      156.9      0.000      84    1250
+plainstore-entry    5    46.828   42.981  46.881    8.3%     NaN%      170.5      0.000     125    1417
+model-a          5    37.213   35.401  38.506    8.3%     NaN%      213.6      0.000     167    1583
+model-b          5    50.204   47.699  50.741    6.1%     NaN%      158.7      0.000     125    1208
+store-a          5    37.362   32.892  37.619   12.7%     NaN%      213.5      0.000     125    1333
+store-b          5    54.265   46.497  54.736   15.2%     NaN%      147.0      0.000      84    1166
+store-c          5    54.529   54.320  54.758    0.8%     NaN%      146.3      0.000      84    1166
+store-off        5    36.429   32.922  39.364   17.7%     NaN%      211.6      0.000     125    1375
+
+## dist zipf0.99 read% 100 threads 8 value 1024 B
+config        reps  Mops/s med   min     max    spread  vs plain   cpu ns/op  allocs/op  p50 ns  p99 ns
+plainstore       5    47.870   46.089  48.117    4.2%     NaN%      166.9      0.000     125    1500
+plainstore-acct    5    50.960   50.903  50.992    0.2%     NaN%      156.7      0.000      84    1250
+plainstore-entry    5    47.391   47.297  47.875    1.2%     NaN%      168.6      0.000     125    1458
+model-a          5    38.558   37.965  38.623    1.7%     NaN%      207.1      0.000     167    1625
+model-b          5    51.039   48.241  51.094    5.6%     NaN%      156.4      0.000     125    1250
+store-a          5    37.709   37.617  37.751    0.4%     NaN%      211.9      0.000     125    1333
+store-b          5    55.042   54.853  55.160    0.6%     NaN%      145.1      0.000      84    1166
+store-c          5    54.927   54.692  55.149    0.8%     NaN%      145.0      0.000      84    1166
+store-off        5    39.735   39.514  39.853    0.9%     NaN%      201.0      0.000     125    1417

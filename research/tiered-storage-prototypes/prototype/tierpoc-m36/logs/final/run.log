@@ -1,0 +1,21 @@
+Tue Dec 15 23:13:36 +04 2026
+Darwin HOST 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:41:06 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T6030 arm64
+rustc 1.99.0-nightly (be8e82435 2026-07-11)
+Now drawing from 'AC Power'
+std A: 100 passed, 0 failed
+std B: 100 passed, 0 failed
+std C: 100 passed, 0 failed
+std M: 100 passed, 0 failed
+loom bound 2: test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s (1 s)
+loom bound 3: test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.60s (7 s)
+loom bound 4: test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 45.16s (45 s)
+Tue Dec 15 23:15:04 +04 2026
+== mutants A
+Wed Dec 16 00:56:30 +04 2026
+== mutants B/C
+Wed Dec 16 04:35:45 +04 2026
+== mutants task45
+Wed Dec 16 05:15:59 +04 2026
+== mutants m36
+Wed Dec 16 05:52:08 +04 2026
+ALLDONE

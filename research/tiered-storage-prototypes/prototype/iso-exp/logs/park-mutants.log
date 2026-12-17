@@ -1,0 +1,17 @@
+== mut_cancel_releases_charge
+test cancelled_parked_read_keeps_its_resources_until_the_io_completes ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test park`
+== mut_release_permit_on_timeout
+test cancelled_parked_read_keeps_its_resources_until_the_io_completes ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test park`
+== mut_reuse_buffer_early
+test cancelled_parked_read_keeps_its_resources_until_the_io_completes ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test park`
+== mut_release_permit_early
+test cancelled_parked_read_keeps_its_resources_until_the_io_completes ... FAILED
+test saturated_pool_refuses_with_busy_and_takes_nothing ... FAILED
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test park`

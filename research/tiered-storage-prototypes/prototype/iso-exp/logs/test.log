@@ -1,0 +1,30 @@
+     Running unittests src/lib.rs (target/debug/deps/tierpoc-85e78311c7294a7c)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/diskbench.rs (target/debug/deps/tierpoc_diskbench-78dce13a9094ab3e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/hotbench.rs (target/debug/deps/tierpoc_hotbench-f16f9e3259af266f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/iso.rs (target/debug/deps/tierpoc_iso-ff3d29c3cac17674)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/admission.rs (target/debug/deps/admission-ff26780a33edde13)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+     Running tests/commands.rs (target/debug/deps/commands-686980b808a54565)
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/disk.rs (target/debug/deps/disk-2f7871742cb1705f)
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+     Running tests/loom.rs (target/debug/deps/loom-0e59a71970bb84c9)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/memory.rs (target/debug/deps/memory-ac2a3ec3dca2f336)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+     Running tests/mixed.rs (target/debug/deps/mixed-f0aa381f39de624a)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+     Running tests/park.rs (target/debug/deps/park-5cc937f45492ec78)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/pins.rs (target/debug/deps/pins-b392857016fccb70)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.90s
+     Running tests/stress.rs (target/debug/deps/stress-6a26a1b617e46ce0)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.22s
+     Running tests/strict.rs (target/debug/deps/strict-679c5c172a4c6dcd)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.09s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0

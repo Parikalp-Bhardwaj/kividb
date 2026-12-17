@@ -1,0 +1,28 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/layout_exp-e6dc9adf47479b4e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/layout-bench.rs (target/debug/deps/layout_bench-7619a7a9852541ee)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/correctness.rs (target/debug/deps/correctness-5cbd2548307e2afc)
+
+running 3 tests
+test plain_store_works ... ok
+test every_layout_supports_architecture_c ... ok
+test every_layout_survives_concurrent_tiering ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.16s
+
+   Doc-tests layout_exp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

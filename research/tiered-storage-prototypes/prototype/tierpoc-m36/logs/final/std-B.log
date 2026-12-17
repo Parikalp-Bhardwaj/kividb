@@ -1,0 +1,179 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.01s
+     Running unittests src/lib.rs (target/debug/deps/tierpoc-5cf6119cccee30d2)
+
+running 13 tests
+test checker::tests::concurrent_ops_may_reorder ... ok
+test checker::tests::kv_append_and_failed_incr ... ok
+test checker::tests::stale_read_after_write_is_rejected ... ok
+test checker::tests::sequential_history ... ok
+test plain::tests::plain_commands ... ok
+test checker::tests::kv_failed_mutation_must_have_no_effect ... ok
+test record::tests::crc32c_check_value ... ok
+test checker::tests::lost_update_is_rejected ... ok
+test checker::tests::kv_rejects_a_torn_mset_and_accepts_a_whole_one ... ok
+test record::tests::round_trip_and_every_single_bit_flip_is_caught ... ok
+test tests::pinned_key_is_not_demoted ... ok
+test tests::shared_stripe_only_delays_demotion ... ok
+test ablation::tests::every_configuration_stores_and_returns_values ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/diskbench.rs (target/debug/deps/tierpoc_diskbench-b1095fd017925992)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/hotbench.rs (target/debug/deps/tierpoc_hotbench-a2a38c28195652cf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/admission.rs (target/debug/deps/admission-fc6b6f25e69713c3)
+
+running 9 tests
+test enospc_after_a_partial_write_leaves_garbage_and_keeps_the_value ... ok
+test busy_admissions_do_not_consume_disk_space ... ok
+test abandoned_write_keeps_its_buffer_and_permit_until_it_completes ... ok
+test shutdown_waits_for_a_pending_write ... ok
+test an_abandoned_range_is_never_reused ... ok
+test repeated_cancellations_and_timeouts_leak_nothing ... ok
+test hanging_read_returns_an_explicit_timeout ... ok
+test mget_waits_once_for_all_its_keys ... ok
+test rmw_retries_share_one_deadline ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+
+     Running tests/commands.rs (target/debug/deps/commands-6180d6aeb73895b3)
+
+running 28 tests
+test always_promote_keeps_a_clean_copy::mem ... ok
+test direct_read_leaves_the_key_cold::mem ... ok
+test promotion_without_clean_copy_frees_the_extent::mem ... ok
+test global_reply_budget_is_shared_by_clients::mem ... ok
+test reply_bytes_are_charged_until_written_or_dropped::mem ... ok
+test reply_limit_never_hides_an_incr_or_append::mem ... ok
+test mget_mixes_hot_and_cold_and_mset_overwrites_cold::mem ... ok
+test reply_outlives_the_value_it_returned::mem ... ok
+test direct_read_leaves_the_key_cold::disk ... ok
+test promotion_without_clean_copy_frees_the_extent::disk ... ok
+test rmw_and_writes_on_cold_keys::mem ... ok
+test reply_outlives_the_value_it_returned::disk ... ok
+test rounds_exhausted_falls_back_without_error::mem ... ok
+test global_reply_budget_is_shared_by_clients::disk ... ok
+test always_promote_keeps_a_clean_copy::disk ... ok
+test reply_bytes_are_charged_until_written_or_dropped::disk ... ok
+test second_miss_promotes::mem ... ok
+test set_demote_get_and_del::mem ... ok
+test reply_limit_never_hides_an_incr_or_append::disk ... ok
+test versions_grow_across_del_and_recreate::mem ... ok
+test string_commands_in_every_mode::mem ... ok
+test rounds_exhausted_falls_back_without_error::disk ... ok
+test second_miss_promotes::disk ... ok
+test set_demote_get_and_del::disk ... ok
+test versions_grow_across_del_and_recreate::disk ... ok
+test string_commands_in_every_mode::disk ... ok
+test rmw_and_writes_on_cold_keys::disk ... ok
+test mget_mixes_hot_and_cold_and_mset_overwrites_cold::disk ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/disk.rs (target/debug/deps/disk-6c41c25969e3e1f8)
+
+running 20 tests
+test del_of_a_bad_record_works ... ok
+test enospc_and_eio_on_write_keep_the_value_hot ... ok
+test eio_on_read_fails_the_command_and_changes_nothing ... ok
+test clean_copy_is_reused_without_a_write ... ok
+test cancel_racing_completion_leaks_nothing ... ok
+test cancelled_read_keeps_its_buffer_until_completion ... ok
+test capacity_bound_rejects_demotion_and_keeps_the_value ... ok
+test bit_flip_on_read_is_caught ... ok
+test a_bad_record_is_an_error_never_nil_or_other_bytes ... ok
+test slow_client_holding_replies_hits_the_global_cap ... ok
+test short_transfers_and_eintr_are_retried ... ok
+test records_cross_blocks_and_segments ... ok
+test promotion_racing_set_never_overwrites_the_set ... ok
+test del_and_recreate_while_a_read_is_pending ... ok
+test permits_are_released_only_on_completion ... ok
+test cancel_before_completion_leaves_the_operation_its_resources ... ok
+test set_during_demotion_discards_the_record ... ok
+test read_timeout_bounds_how_long_the_fallback_holds_pins ... ok
+test publication_waits_for_the_whole_write ... ok
+test exhausted_resources_give_errors_not_deadlock ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.37s
+
+     Running tests/loom.rs (target/debug/deps/loom-8a8b1e04f9bbddf2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/memory.rs (target/debug/deps/memory-f78d5bf2158dfd34)
+
+running 7 tests
+test a_promoted_reply_is_charged_once ... ok
+test overwrite_keeps_a_held_reply_charged_until_it_drops ... ok
+test values_nobody_holds_are_not_retained ... ok
+test slow_consumer_holding_overwritten_replies_hits_the_cap ... ok
+test completed_results_are_counted_apart_from_in_flight_ops ... ok
+test concurrent_holders_leave_no_charge_behind ... ok
+test a_cancelled_cold_read_stays_charged_until_its_result_is_dropped ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/mixed.rs (target/debug/deps/mixed-018539429c6a4efe)
+
+running 5 tests
+test held_replies_of_both_protocols_share_one_budget ... ok
+test a_pin_blocks_demotion_but_not_c_writes ... ok
+test c_capture_survives_a_writes_and_demotions ... ok
+test cancelled_reads_across_protocols_release_everything ... ok
+test rmw_of_both_protocols_on_one_key_apply_once ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/pins.rs (target/debug/deps/pins-c307452fe0401cb8)
+
+running 4 tests
+test a_readers_in_a_mixed_store_block_their_stripe_mates ... ok
+test a_hot_key_starves_demotion_of_its_stripe_mates ... ok
+test cold_aware_reads_never_block_demotion ... ok
+test stripe_collisions_match_the_birthday_math ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.80s
+
+     Running tests/stress.rs (target/debug/deps/stress-9563095b221126c4)
+
+running 12 tests
+test mset_in_opposite_orders_does_not_deadlock ... ok
+test entry_pin_variant_under_real_threads ... ok
+test mixed_histories_with_read_faults_are_linearizable ... ok
+test linearizable_with_promotion_without_clean_copy ... ok
+test linearizable_when_every_command_falls_back ... ok
+test linearizable_with_promotion_and_clean_copy ... ok
+test mixed_multi_key_histories_are_linearizable ... ok
+test linearizable_with_second_miss_promotion ... ok
+test linearizable_with_direct_reads ... ok
+test mixed_architecture_histories_are_linearizable ... ok
+test mget_never_sees_half_an_mset ... ok
+test linearizable_in_ram_modes ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+     Running tests/strict.rs (target/debug/deps/strict-54a52bfd6229e8de)
+
+running 2 tests
+test measured_peak_heap_under_slow_consumers_overwrites_cold_reads_and_cancellations ... ok
+test writes_are_admitted_against_one_cap ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.05s
+
+   Doc-tests tierpoc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

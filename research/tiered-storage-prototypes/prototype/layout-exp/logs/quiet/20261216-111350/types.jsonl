@@ -1,0 +1,20 @@
+{"mode":"types","type":"Arc<[u8]> (value handle)","size":16,"align":8}
+{"mode":"types","type":"Option<Arc<[u8]>>","size":16,"align":8}
+{"mode":"types","type":"Box<[u8]> (key)","size":16,"align":8}
+{"mode":"types","type":"a::Val","size":24,"align":8}
+{"mode":"types","type":"a::Entry","size":64,"align":8}
+{"mode":"types","type":"a slot (key, Entry)","size":80,"align":8}
+{"mode":"types","type":"amin::Entry","size":40,"align":8}
+{"mode":"types","type":"a-min slot","size":56,"align":8}
+{"mode":"types","type":"bslab::BVal","size":16,"align":8}
+{"mode":"types","type":"b-slab slot","size":32,"align":8}
+{"mode":"types","type":"Meta (b-slab slab element, d-box box)","size":48,"align":8}
+{"mode":"types","type":"b-map hot slot / plain slot","size":32,"align":8}
+{"mode":"types","type":"bmap::Side","size":32,"align":8}
+{"mode":"types","type":"b-map side slot","size":48,"align":8}
+{"mode":"types","type":"cenum::CVal","size":40,"align":8}
+{"mode":"types","type":"c-enum slot","size":56,"align":8}
+{"mode":"types","type":"dbox::DVal","size":16,"align":8}
+{"mode":"types","type":"d-box slot","size":32,"align":8}
+{"mode":"types","type":"dsplit::DVal (Option<Arc>, Option<Box<Side>>)","size":24,"align":8}
+{"mode":"types","type":"d-split slot","size":40,"align":8}

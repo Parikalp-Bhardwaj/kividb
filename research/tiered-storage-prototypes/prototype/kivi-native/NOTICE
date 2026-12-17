@@ -1,0 +1,58 @@
+kivi-native: notice for code adapted from KiviDB
+
+This crate contains code adapted from KiviDB, https://github.com/kividbio/kividb,
+at commit cb78c223d15930045b8bdd81ff21ec3fe271bd74 (2026-12-15, v1.3.0-rc8).
+That code is Copyright (c) 2026 KIVIDB PRIVATE LIMITED and is licensed under
+the GNU Affero General Public License, version 3 only. The crate as a whole is
+distributed under the same license (AGPL-3.0-only); LICENSE holds its text.
+This repository's author does not own the adapted code.
+
+Adapted files and modification dates. README.md lists what was added and what
+was left out. Dates are those of the research copies (time zone +04).
+
+- src/entry.rs: from KiviDB src/store/entry.rs (entry block and 8-byte slot;
+  the line ranges are cited in the file), with a COLD form and a tier room
+  behind a HAS_TIER flag added. Written 2026-12-15.
+- src/shard.rs: from KiviDB src/store/shard_map.rs (ShardMap fields, put,
+  get_ref/holds, set_expires/persist, remove; line ranges cited in the file).
+  Written 2026-12-15.
+- src/slab.rs: the keyspace size-class arithmetic of KiviDB src/value_slab.rs
+  (lines 94-232 and others cited in the file), with a simpler thread-owned slab
+  allocator. Written 2026-12-15.
+- 2026-12-17: a one-line notice added at the top of these three files, and the
+  license field added to Cargo.toml.
+- 2026-12-17: in src/entry.rs, the module comment's path to the KiviDB source
+  corrected to src/store/entry.rs. No code changed.
+
+Checked on 2026-12-17 against git show cb78c223:<path> in a clean clone: every
+line range cited in these files points at the named item at that commit.
+
+The rest of the crate was written for this research and is licensed under
+AGPL-3.0-only (code) and CC BY 4.0 (documents and logs, to the extent the
+author holds rights); see the repository NOTICE.
+
+KiviDB's NOTICE at cb78c223 begins with the following section, reproduced
+unchanged. Its later sections concern third-party files of KiviDB
+(csrc/lua51_str_format.c and src/commands/*_table.rs) that are not copied here.
+
+KiviDB
+Copyright (c) 2026 KIVIDB PRIVATE LIMITED
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 of the License.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License along
+with this program, in the file LICENSE. If not, see
+<https://www.gnu.org/licenses/>.
+
+KiviDB is also available under a commercial license from KIVIDB PRIVATE
+LIMITED, for use on terms other than those of the AGPLv3. Write to
+support@kividb.io.
+
+Redis is a registered trademark of Redis Ltd. KiviDB is not affiliated with
+Redis Ltd.
