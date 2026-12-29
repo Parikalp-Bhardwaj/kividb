@@ -22,6 +22,7 @@ pub mod format;
 #[cfg(unix)]
 pub mod identity;
 pub mod memory;
+pub mod on_test_disk;
 #[cfg(unix)]
 pub mod segment;
 mod sync;
@@ -33,7 +34,7 @@ use std::sync::OnceLock;
 use std::time::Instant;
 
 /// The store in use. In memory until the disk module is there.
-pub type Store = memory::MemoryStore;
+pub type Store = on_test_disk::TestDisk;
 
 static STORE: OnceLock<Store> = OnceLock::new();
 

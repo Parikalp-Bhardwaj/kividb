@@ -773,7 +773,7 @@ fn goes_to_disk(kind: Kind) -> bool {
 pub fn open_for_test() -> &'static crate::tier::Store {
     static OPENED: std::sync::Once = std::sync::Once::new();
     let tier = crate::tier::open(|| {
-        crate::tier::memory::MemoryStore::new(rand::random::<u64>(), u64::MAX)
+        crate::tier::Store::new(rand::random::<u64>(), u64::MAX)
     });
     // Done before it returns to anyone.
     OPENED.call_once(|| {
@@ -803,9 +803,10 @@ pub fn demote_for_test(store: &Store, db: usize, key: &[u8]) -> std::io::Result<
     let in_memory = super::demote::document_size(&value);
     let payload = crate::snapshot::record_of(&value)?;
     drop(value);
+    let identity = identity_of(db);
     let extent = tier.append(Record {
         key_hash: tier.record_hash(key),
-        db: identity_of(db),
+        db: identity,
         kind: kind as u8,
         payload: &payload,
     })?;
@@ -819,7 +820,11 @@ pub fn demote_for_test(store: &Store, db: usize, key: &[u8]) -> std::io::Result<
         due: crate::field_expiry::earliest_of(held.value()),
         in_memory,
     };
-    let done = crate::write_lock!(get_shard(&store[db], key)).demote(held, at);
+    let mut map = crate::write_lock!(get_shard(&store[db], key));
+    // As `demote::swap` does: `SWAPDB` may have moved the key, and back.
+    let same = identity_of(db) == identity;
+    let done = if same { map.demote(held, at) } else { Err(held) };
+    drop(map);
     if done.is_err() {
         tier.release(extent, len);
     }

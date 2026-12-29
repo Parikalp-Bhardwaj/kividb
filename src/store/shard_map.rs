@@ -3036,11 +3036,10 @@ mod tests {
     fn values_that_go_to_disk_and_back_agree_with_a_model() {
         use rand::{Rng as _, SeedableRng as _};
 
-        use crate::tier::memory::MemoryStore;
         use crate::tier::{Expect, Record, SegmentStore, open};
         const NEVER: u64 = 1 << 50;
         // The one store of the process: no other test keeps records in it.
-        let store = open(|| MemoryStore::new(7, 1 << 32));
+        let store = open(|| crate::tier::Store::new(7, 1 << 32));
         let mut rng = rand::rngs::StdRng::seed_from_u64(20261228);
         let mut map = ShardMap::new();
         let mut other = ShardMap::new();

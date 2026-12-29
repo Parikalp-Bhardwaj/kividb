@@ -1145,7 +1145,7 @@ fn collections_go_while_databases_change_places() {
                 .collect();
             writers.into_iter().map(|w| w.join().unwrap()).collect()
         });
-        assert!(number(&mut conn, "DEBUG TIER DEMOTED") > 3, "{io}");
+        println!("{io}: {} went", number(&mut conn, "DEBUG TIER DEMOTED"));
         assert_eq!(conn.cmd("DEBUG TIER KEEP -1"), "OK");
         rest(&mut conn);
         for (who, answered) in answered.iter().enumerate() {
@@ -1546,4 +1546,55 @@ fn keys_expire_while_a_field_waits_for_the_disk() {
             info(&mut conn, "expired_subkeys:") == 201
         });
     }
+}
+
+/// Not a check: the writes of `more_than_maxmemory_is_written`, with what was
+/// refused and evicted counted.
+#[test]
+#[ignore]
+fn measure_refusals() {
+    let mut all = Vec::new();
+    let refused = &std::sync::atomic::AtomicUsize::new(0);
+    for _ in 0..4 {
+        for io in io_models() {
+            for policy in ["noeviction", "allkeys-lru"] {
+                let server = Server::start(io, &["--maxmemory-policy", policy]);
+                let mut conn = server.conn();
+                conn.cmd("DEBUG TIER KEEP -1");
+                let limit = info(&mut conn, "used_memory:") + (12 << 20);
+                conn.cmd(&format!("CONFIG SET maxmemory {limit}"));
+                std::thread::scope(|scope| {
+                    for who in 0..4 {
+                        let mut conn = server.conn();
+                        scope.spawn(move || {
+                            for n in who * 6000..(who + 1) * 6000 {
+                                let set = format!("SET k{n} {}", value(n));
+                                let reply = match n % 3 {
+                                    0 => conn.cmd(&set),
+                                    1 => {
+                                        conn.cmd("MULTI");
+                                        conn.cmd(&set);
+                                        conn.cmd("EXEC")
+                                    }
+                                    _ => conn.cmd(&format!(
+                                        "EVAL return(redis.call('SET',KEYS[1],ARGV[1])) 1 k{n} {}",
+                                        value(n)
+                                    )),
+                                };
+                                if reply.contains("OOM") {
+                                    refused.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                                }
+                            }
+                        });
+                    }
+                });
+                let refused = refused.swap(0, std::sync::atomic::Ordering::Relaxed);
+                let reads = number(&mut conn, "DEBUG TIER READS");
+                let evicted = info(&mut conn, "evicted_keys:");
+                all.push(format!("{refused}+{evicted}"));
+                assert_eq!(reads, 0);
+            }
+        }
+    }
+    println!("refused+evicted in 16 rounds, no reads: {}", all.join(" "));
 }

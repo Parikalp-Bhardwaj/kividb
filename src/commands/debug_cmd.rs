@@ -128,6 +128,10 @@ fn tier(ctx: &mut Ctx) -> Vec<u8> {
         Some(b"READS") => {
             resp_integer(crate::tier::store().map_or(0, |store| store.reads() as i64))
         }
+        Some(b"QUEUE") => {
+            let (waiting, reading, bytes) = crate::tier::store().map_or((0, 0, 0), |s| s.queue());
+            resp_simple(&format!("{waiting} {reading} {bytes}"))
+        }
         Some(b"PROMOTED") => resp_integer(crate::store::promote::promoted() as i64),
         Some(b"RECORDS") => {
             // Those that keys name, and not those kept for values read back.

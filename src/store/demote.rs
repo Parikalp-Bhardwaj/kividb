@@ -295,12 +295,45 @@ fn run(store: &Store) {
         // Before the mark is read, for `busy`.
         BUSY.store(true, Ordering::SeqCst);
         let mut went = None;
+        let mut began = Instant::now();
         if crate::memory_use::counted() > mark() {
             // A panic is one batch's: its values are in memory still.
+            use crate::tier::on_test_disk::{APPENDING, SYNCING};
+            APPENDING.store(0, Ordering::SeqCst);
+            SYNCING.store(0, Ordering::SeqCst);
+            began = Instant::now();
             let round = std::panic::AssertUnwindSafe(|| round(store, &mut passed));
             went = Some(std::panic::catch_unwind(round).unwrap_or_default());
         }
+        let took = began.elapsed().as_millis();
+        let since = falling.at.elapsed().as_millis();
+        let was = STUCK.load(Ordering::SeqCst);
         falling.note(went);
+        if went.is_some() && (took >= 25 || !close()) {
+            use crate::tier::on_test_disk::{APPENDING, SYNCING, report};
+            let (used, limit) = (crate::memory_use::counted(), limit());
+            report(&format!(
+                "round {took} ms (append {} ms, sync {} ms), {} went; over by {} KiB{}",
+                APPENDING.load(Ordering::SeqCst) / 1000,
+                SYNCING.load(Ordering::SeqCst) / 1000,
+                went.unwrap_or_default().went,
+                used.saturating_sub(limit) >> 10,
+                if close() { "" } else { " NOT CLOSE" },
+            ));
+        }
+        if !was && STUCK.load(Ordering::SeqCst) {
+            use crate::tier::on_test_disk::{APPENDING, SYNCING, report};
+            let round = went.unwrap_or_default();
+            report(&format!(
+                "stuck: {since} ms since memory use fell; this round {took} ms (append {} ms, sync {} ms), {} of {} went; {} KiB over, a 64th is {}",
+                APPENDING.load(Ordering::SeqCst) / 1000,
+                SYNCING.load(Ordering::SeqCst) / 1000,
+                round.went,
+                round.tried,
+                crate::memory_use::counted().saturating_sub(limit()) >> 10,
+                limit() / OVER >> 10,
+            ));
+        }
         BUSY.store(false, Ordering::SeqCst);
         ROUND.notify_waiters();
         std::thread::park_timeout(match went {
@@ -628,7 +661,10 @@ fn batch(store: &Store, passed: &mut Passed) -> Round {
         return done(tried, went);
     }
     let extents: Vec<ExtentId> = written.iter().map(|(_, _, at)| at.extent).collect();
-    if let Err(e) = tier.durable(&extents).wait() {
+    let start = Instant::now();
+    let synced = tier.durable(&extents).wait();
+    crate::tier::on_test_disk::SYNCING.fetch_add(start.elapsed().as_micros() as u64, Ordering::SeqCst);
+    if let Err(e) = synced {
         log_throttled!(
             60,
             crate::loglevel::WARN,
